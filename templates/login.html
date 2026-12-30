@@ -1,0 +1,8 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Login</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<main class="wrap"><section class="panel"><div class="tag">ADMIN ACCESS</div><h1>Admin <span>Login</span></h1>
+<p class="muted">สำหรับผู้ดูแลระบบเท่านั้น</p>
+{% with messages = get_flashed_messages() %}{% for m in messages %}<p class="notice">{{m}}</p>{% endfor %}{% endwith %}
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Username</label><input name="username" autocomplete="username" required>
+<label>Password</label><input type="password" name="password" autocomplete="current-password" required>
+<button type="submit">เข้าสู่ระบบ</button></form><p class="small"><a href="/">กลับหน้าหลัก</a></p></section></main></body></html>

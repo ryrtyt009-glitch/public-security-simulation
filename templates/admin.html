@@ -1,0 +1,9 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Dashboard</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<main class="wrap wide"><header><div class="eyebrow">SECURITY OPERATIONS / CLASSROOM LAB</div><h1>Event <span>Dashboard</span></h1><p>รายการการทดสอบล่าสุดสูงสุด 100 รายการ</p></header>
+<section class="panel"><div class="toolbar"><h2>Demo events</h2><div><a href="/">หน้าทดสอบ</a>
+<form class="inline" method="post" action="/admin/logout"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="secondary" type="submit">ออกจากระบบ</button></form></div></div>
+{% with messages = get_flashed_messages() %}{% for m in messages %}<p class="notice">{{m}}</p>{% endfor %}{% endwith %}
+<div class="tablewrap"><table><thead><tr><th>ID</th><th>เวลา (UTC)</th><th>Demo Code</th><th>ผลทดสอบ</th><th>IP hash</th><th>Browser</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{r.id}}</td><td>{{r.created_at}}</td><td>{{r.demo_code}}</td><td>{{r.choice}}</td><td><code>{{r.ip_hash}}</code></td><td class="ua">{{r.user_agent}}</td></tr>{% else %}<tr><td colspan="6">ยังไม่มีข้อมูลการทดสอบ</td></tr>{% endfor %}
+</tbody></table></div><form method="post" action="/admin/clear" onsubmit="return confirm('ล้างข้อมูลทั้งหมด?')"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><button class="danger" type="submit">ล้างข้อมูลทดสอบ</button></form></section>
+<footer>ข้อมูลนี้มีไว้สำหรับการสาธิตที่ได้รับอนุญาตเท่านั้น</footer></main></body></html>

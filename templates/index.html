@@ -1,0 +1,15 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security Awareness Lab</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<main class="wrap"><header><div class="eyebrow">CYBERSECURITY LAB / TRAINING ENVIRONMENT</div><h1>Security Awareness<br><span>Simulation</span></h1>
+<p>แบบทดสอบจำลองเพื่อเรียนรู้การสังเกตหน้าเว็บและการเปิดเผยข้อมูล</p></header>
+<section class="panel"><div class="tag">SAFE DEMO</div><h2>ส่งผลการทดสอบ</h2>
+<p class="muted">เว็บไซต์นี้เป็นแบบฝึกหัด ไม่ใช่ Facebook หรือ Instagram และจะไม่ขอหรือบันทึกรหัสผ่าน, OTP หรือ Cookie</p>
+{% with messages = get_flashed_messages() %}{% for m in messages %}<p class="notice">{{m}}</p>{% endfor %}{% endwith %}
+<form method="post" action="/submit">
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Demo Code</label><input name="demo_code" placeholder="เช่น CLASS-DEMO-001" maxlength="40" required>
+<label>การตัดสินใจของผู้ทดสอบ</label><select name="choice"><option value="reported">สงสัยและรายงาน</option><option value="opened">เปิดหน้าเว็บเพื่อศึกษา</option><option value="training">ทำแบบทดสอบตามที่ได้รับมอบหมาย</option></select>
+<label class="check"><input type="checkbox" name="consent" value="yes" required> ฉันยินยอมส่งผลการทดสอบนี้เพื่อการเรียนการสอน</label>
+<button type="submit">ส่งผลการทดสอบ</button></form>
+<p class="small">ระบบบันทึกเวลา, Demo Code, ผลการทดสอบ, Browser และ IP ในรูปแบบแฮชเพื่อการสาธิตเท่านั้น</p>
+</section><footer>Authorized classroom demonstration · Never enter real passwords</footer></main></body></html>
